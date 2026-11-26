@@ -45,9 +45,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (currentPage < 0) {
             currentPage = 0;
         }
-
-        const maxIndex = Math.max(0, items.length - perPage);
-        const stepIndex = Math.min(currentPage * perPage, maxIndex);
+        
+        const stepIndex = currentPage * perPage;
         const shiftPercent = -(stepIndex * (100 / perPage));
 
         track.style.transform = "translateX(" + shiftPercent + "%)";
