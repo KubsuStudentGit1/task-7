@@ -41,6 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let start;
         let end;
         let i;
+        let item;
 
         if (currentPage >= totalPages) {
             currentPage = totalPages - 1;
@@ -53,7 +54,16 @@ document.addEventListener("DOMContentLoaded", function () {
         end = Math.min(start + perPage, items.length);
 
         for (i = 0; i < items.length; i += 1) {
-            items[i].style.display = (i >= start && i < end) ? "" : "none";
+            item = items[i];
+            if (i >= start && i < end) {
+                item.style.display = "";
+                item.classList.remove("slider-item-enter");
+                void item.offsetWidth;
+                item.classList.add("slider-item-enter");
+            } else {
+                item.style.display = "none";
+                item.classList.remove("slider-item-enter");
+            }
         }
 
         track.style.transform = "translateX(0)";
