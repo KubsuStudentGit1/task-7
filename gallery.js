@@ -45,9 +45,15 @@ document.addEventListener("DOMContentLoaded", function () {
         if (currentPage < 0) {
             currentPage = 0;
         }
-        
+
         const stepIndex = currentPage * perPage;
-        const shiftPercent = -(stepIndex * (100 / perPage));
+        const remainder = items.length % perPage;
+        const isLastPartialPage = currentPage === totalPages - 1 && remainder > 0 && perPage > 1;
+        const centerOffsetPercent = isLastPartialPage
+            ? ((perPage - remainder) * (100 / perPage)) / 2
+            : 0;
+
+        const shiftPercent = -(stepIndex * (100 / perPage)) + centerOffsetPercent;
 
         track.style.transform = "translateX(" + shiftPercent + "%)";
 
