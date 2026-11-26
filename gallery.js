@@ -38,6 +38,9 @@ document.addEventListener("DOMContentLoaded", function () {
     function updateSlider() {
         const perPage = getPerPage();
         const totalPages = getTotalPages();
+        let start;
+        let end;
+        let i;
 
         if (currentPage >= totalPages) {
             currentPage = totalPages - 1;
@@ -46,16 +49,15 @@ document.addEventListener("DOMContentLoaded", function () {
             currentPage = 0;
         }
 
-        const stepIndex = currentPage * perPage;
-        const remainder = items.length % perPage;
-        const isLastPartialPage = currentPage === totalPages - 1 && remainder > 0 && perPage > 1;
-        const centerOffsetPercent = isLastPartialPage
-            ? ((perPage - remainder) * (100 / perPage)) / 2
-            : 0;
+        start = currentPage * perPage;
+        end = Math.min(start + perPage, items.length);
 
-        const shiftPercent = -(stepIndex * (100 / perPage)) + centerOffsetPercent;
+        for (i = 0; i < items.length; i += 1) {
+            items[i].style.display = (i >= start && i < end) ? "" : "none";
+        }
 
-        track.style.transform = "translateX(" + shiftPercent + "%)";
+        track.style.transform = "translateX(0)";
+        track.style.justifyContent = (end - start) < perPage ? "center" : "flex-start";
 
         prevBtn.disabled = currentPage === 0;
         nextBtn.disabled = currentPage >= totalPages - 1;
